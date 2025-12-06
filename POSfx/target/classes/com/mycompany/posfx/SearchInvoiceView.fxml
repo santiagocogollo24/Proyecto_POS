@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550.0" prefWidth="700.0" style="-fx-background-color: #252422;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SearchInvoiceController">
+   <children>
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="520.0" prefWidth="670.0" spacing="10.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="10.0">
+         <children>
+            <Label text="Buscar Factura" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="40.0" prefWidth="670.0" spacing="10.0">
+               <children>
+                  <Label text="Ingresar Número de Factura:" textFill="WHITE">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="invoiceIdField" prefWidth="150.0" promptText="Número de Factura" />
+                  <Button onAction="#handleSearchInvoice" prefHeight="30.0" prefWidth="80.0" style="-fx-background-color: #37ef7d; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5px;" text="BUSCAR">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+            <VBox prefHeight="120.0" prefWidth="670.0" spacing="5.0" style="-fx-border-color: #ccc; -fx-border-radius: 5px; -fx-border-width: 1px;">
+               <children>
+                  <HBox spacing="20.0">
+                     <children>
+                        <Label text="FACTURA N°:" textFill="#efefef">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="displayInvoiceIdLabel" text="---" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label text="Fecha de Venta:" textFill="#f8f8f8">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets left="50.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label fx:id="invoiceDateLabel" text="---" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" left="10.0" top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <Label text="Datos del Cliente" textFill="#f8f8f8">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox spacing="60.0">
+                     <children>
+                        <VBox>
+                           <children>
+                              <Label text="NOMBRES" textFill="WHITE" />
+                              <Label fx:id="clientNameLabel" text="---" textFill="#fffbfb" />
+                           </children>
+                        </VBox>
+                        <VBox>
+                           <children>
+                              <Label text="AP. PATERNO" textFill="#fffdfd" />
+                              <Label fx:id="clientApPaternoLabel" text="---" textFill="#fffefe" />
+                           </children>
+                        </VBox>
+                        <VBox>
+                           <children>
+                              <Label text="AP. MATERNO" textFill="WHITE" />
+                              <Label fx:id="clientApMaternoLabel" text="---" textFill="WHITE" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets left="10.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+               </padding>
+            </VBox>
+            <Label text="Productos" textFill="#3498db">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TableView fx:id="invoiceDetailTable" prefHeight="200.0" prefWidth="670.0" VBox.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="colProductId" prefWidth="75.0" text="ID PRODUCTO" />
+                <TableColumn fx:id="colProductName" prefWidth="200.0" text="NOMBRE" />
+                  <TableColumn fx:id="colProductPrice" prefWidth="100.0" text="PRECIO UNITARIO" />
+                  <TableColumn fx:id="colProductQuantity" prefWidth="100.0" text="CANTIDAD" />
+                  <TableColumn fx:id="colProductSubtotal" prefWidth="120.0" text="SUBTOTAL" />
+              </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="200.0" spacing="20.0">
+               <children>
+                  <Label text="IVA:" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="ivaLabel" text="---" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label text="TOTAL:" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalLabel" text="---" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <Label fx:id="messageLabel" alignment="CENTER" prefWidth="670.0" textFill="#d32f2f">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>

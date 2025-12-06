@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="659.0" prefWidth="1000.0" style="-fx-background-color: #302c2c;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SalesController">
+   <children>
+      <VBox layoutX="14.0" layoutY="14.0" prefHeight="738.0" prefWidth="870.0" AnchorPane.bottomAnchor="10.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="10.0">
+         <children>
+            <Label text=" Ventas" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
+            <HBox prefHeight="188.0" prefWidth="960.0" spacing="20.0">
+               <children>
+                  <VBox prefHeight="207.0" prefWidth="470.0" style="-fx-border-color: #ccc; -fx-border-radius: 5px; -fx-border-width: 1px;">
+                     <children>
+                        <Label text="Clientes Disponibles" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="10.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                           <children>
+                              <Label text="BUSCADOR:">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <TextField fx:id="clientSearchField" onKeyReleased="#handleClientSearch" prefHeight="25.0" prefWidth="250.0" promptText="Buscar cliente por nombre" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <TableView fx:id="clientTable" prefHeight="200.0" prefWidth="400.0" VBox.vgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="clientIdColumn" prefWidth="50.0" text="ID" />
+                            <TableColumn fx:id="clientNameColumn" prefWidth="150.0" text="Nombre" />
+                              <TableColumn fx:id="clientApPaternoColumn" prefWidth="137.59999084472656" text="Ap. Paterno" />
+                              <TableColumn fx:id="clientApMaternoColumn" prefWidth="120.00001831054686" text="Ap. Materno" />
+                          </columns>
+                           <VBox.margin>
+                              <Insets left="5.0" right="5.0" />
+                           </VBox.margin>
+                        </TableView>
+                        <Label alignment="CENTER" prefHeight="20.0" prefWidth="415.0" text="Clik para seleccionar" textFill="#7f8c8d">
+                           <font>
+                              <Font size="10.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="208.0" prefWidth="470.0" style="-fx-border-color: #ccc; -fx-border-radius: 5px; -fx-border-width: 1px;">
+                     <children>
+                        <Label text="Productos Disponibles" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="5.0" left="10.0" top="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                           <children>
+                              <Label text="BUSCADOR:">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <TextField fx:id="productSearchField" onKeyReleased="#handleProductSearch" prefHeight="25.0" prefWidth="250.0" promptText="Buscar producto por nombre" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <TableView fx:id="productTable" prefHeight="200.0" prefWidth="400.0" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="productIdColumn" prefWidth="63.199920773506165" text="ID" />
+                              <TableColumn fx:id="productNameColumn" prefWidth="145.60003662109375" text="Nombre" />
+                              <TableColumn fx:id="productPriceColumn" prefWidth="129.59991455078125" text="Precio" />
+                              <TableColumn fx:id="productStockColumn" prefWidth="119.19999999999999" text="Stock" />
+                           </columns>
+                           <VBox.margin>
+                              <Insets left="5.0" right="5.0" />
+                           </VBox.margin>
+                        </TableView>
+                        <Label alignment="CENTER" prefHeight="20.0" prefWidth="415.0" text="Clik para seleccionar" textFill="#7f8c8d">
+                           <font>
+                              <Font size="10.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="200.0" prefWidth="870.0" spacing="10.0" style="-fx-border-color: #ccc; -fx-border-radius: 5px; -fx-border-width: 1px;">
+               <children>
+                  <Label text="Resumen de Selección" textFill="#f8f8f8">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="5.0" left="10.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <HBox alignment="TOP_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+                     <children>
+                        <VBox>
+                           <children>
+                              <Label text="Datos de Cliente" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="ID Cliente:" textFill="#fffefe">
+                                       <HBox.margin>
+                                          <Insets right="10.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="selectedClientIdField" editable="false" prefHeight="26.0" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="Nombres:" textFill="WHITE">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" right="13.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="selectedClientNameField" editable="false" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="Ap. Paterno:" textFill="WHITE">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="selectedClientApPaternoField" editable="false" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox>
+                           <children>
+                              <Label text="Datos del Producto" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="ID Producto:" textFill="WHITE">
+                                       <padding>
+                                          <Insets right="1.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="selectedProductIdField" editable="false" prefHeight="26.0" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="Nombres:" textFill="WHITE">
+                                       <padding>
+                                          <Insets right="15.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="selectedProductNameField" editable="false" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="Precio:" textFill="#fffefe">
+                                       <padding>
+                                          <Insets right="31.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="selectedProductPriceField" editable="false" prefWidth="150.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                           </children>
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </VBox>
+                        <VBox>
+                           <children>
+                              <Label alignment="TOP_CENTER" text="Precio y Cantidad" textAlignment="CENTER" textFill="WHITE">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="Precio Venta:" textFill="WHITE">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="salePriceField" editable="false" prefWidth="100.0">
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></TextField>
+                                    <Button onAction="#handleEnablePriceEdit" text="Habilitar">
+                                       <HBox.margin>
+                                          <Insets right="10.0" />
+                                       </HBox.margin></Button>
+                                    <Button onAction="#handleDisablePriceEdit" text="Deshabilitar" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <children>
+                                    <Label text="Cantidad:" textFill="WHITE">
+                                       <padding>
+                                          <Insets right="19.0" />
+                                       </padding>
+                                       <HBox.margin>
+                                          <Insets bottom="5.0" />
+                                       </HBox.margin></Label>
+                                    <TextField fx:id="quantityField" prefWidth="100.0">
+                                       <HBox.margin>
+                                          <Insets bottom="10.0" />
+                                       </HBox.margin></TextField>
+                                 </children>
+                              </HBox>
+                              <Button onAction="#handleAddItemToSale" prefHeight="31.0" prefWidth="334.0" style="-fx-background-color: #f18e1e;" text="AGREGAR" textFill="WHITE">
+                                 <HBox.margin>
+                                    <Insets top="10.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                           <HBox.margin>
+                              <Insets left="10.0" />
+                           </HBox.margin>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </HBox>
+                  <Label fx:id="selectionMessageLabel" alignment="CENTER" prefWidth="850.0" textFill="#d32f2f">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox prefHeight="202.0" prefWidth="936.0" spacing="10.0" style="-fx-border-color: #ccc; -fx-border-radius: 5px; -fx-border-width: 1px;">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="Resumen de Venta" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Última factura creada:" textFill="WHITE">
+                           <font>
+                              <Font size="12.0" />
+                           </font>
+                           <HBox.margin>
+                              <Insets left="20.0" />
+                           </HBox.margin>
+                        </Label>
+                        <Label fx:id="lastInvoiceLabel" text="----" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" left="10.0" top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <TableView fx:id="saleDetailTable" prefHeight="203.0" prefWidth="1218.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colDetailProductId" prefWidth="57.60003489255905" text="ID PRODUCTO" />
+                      <TableColumn fx:id="colDetailProductName" prefWidth="271.9999656677246" text="NOMBRE" />
+                      <TableColumn fx:id="colDetailPrice" minWidth="100.0" prefWidth="223.19992065429688" text="PRECIO" />
+                        <TableColumn fx:id="colDetailQuantity" minWidth="0.0" prefWidth="176.0" text="CANTIDAD" />
+                        <TableColumn fx:id="colDetailSubtotal" prefWidth="184.0" text="SUBTOTAL" />
+                    </columns>
+                     <VBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                     </VBox.margin>
+                  </TableView>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="78.0" prefWidth="1228.0" spacing="10.0">
+                     <children>
+                        <Label text="Seleccionar para eliminar" textFill="WHITE" />
+                        <Button onAction="#handleRemoveItemFromSale" prefHeight="25.0" prefWidth="80.0" style="-fx-background-color: #ef4343;" text="ELIMINAR" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font></Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="5.0" right="10.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+            <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="200.0" spacing="30.0">
+               <children>
+                  <Button onAction="#handleChargeSale" prefHeight="40.0" prefWidth="100.0" style="-fx-background-color: #33ea68;" text="COBRAR" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Button>
+                  <Label text="IVA 19%:" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="ivaLabel" text="----" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label text="TOTAL:" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalLabel" text="----" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <Label fx:id="saleMessageLabel" alignment="CENTER" prefHeight="20.0" prefWidth="870.0" textFill="#28a745">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>
